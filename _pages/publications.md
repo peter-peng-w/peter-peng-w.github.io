@@ -13,7 +13,7 @@ page_class: primary-page
 {% include base_path %}
 
 ## Conference Papers
-- **[NeurIPS'26]** Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation  
+- **[NeurIPS'26]** Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation [[Paper]](/scpo/static/pdfs/scpo_neurips2026.pdf) [[Project Page]](/scpo/)  
   <span class="page-detail" markdown="span">**Peng Wang**, Zhendong Chu, Chengshuai Shi, Matthias Poloczek, Cong Shen, Jing Yang</span>
 - **[NeurIPS'26 Workshop: Towards Test-Time Continual Learning Agents]** Is One Score Enough? Rethinking the Evaluation of Sequentially Evolving LLM Memory [[arXiv]](https://arxiv.org/abs/2605.15384)  
   <span class="page-detail" markdown="span">Songwei Dong\*, Zihan Chen\*, Chengshuai Shi, **Peng Wang**, Jundong Li, Cong Shen</span>
