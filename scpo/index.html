@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCPO: Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation</title>
+  <meta name="description" content="We propose Skill-Coupled Policy Optimization (SCPO), a group-aware baseline estimation framework for critic-free RLVR. Instead of a global baseline, SCPO performs shrinkage toward skill-coupled group baselines, thereby aligning the baseline with the local difficulty landscape.">
+  <meta name="keywords" content="SCPO, Skill-Coupled Policy Optimization, RLVR, reinforcement learning with verifiable rewards, GRPO, JSPO, James-Stein shrinkage, baseline estimation, advantage estimation, LLM reasoning, NeurIPS 2026">
+  <link rel="canonical" href="https://peter-peng-w.github.io/scpo/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SCPO: Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation">
+  <meta property="og:description" content="We propose Skill-Coupled Policy Optimization (SCPO), a group-aware baseline estimation framework for critic-free RLVR. Instead of a global baseline, SCPO performs shrinkage toward skill-coupled group baselines, thereby aligning the baseline with the local difficulty landscape.">
+  <meta property="og:url" content="https://peter-peng-w.github.io/scpo/">
+  <meta property="og:image" content="https://peter-peng-w.github.io/scpo/static/images/og_image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCPO: Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation">
+  <meta name="twitter:description" content="We propose Skill-Coupled Policy Optimization (SCPO), a group-aware baseline estimation framework for critic-free RLVR. Instead of a global baseline, SCPO performs shrinkage toward skill-coupled group baselines, thereby aligning the baseline with the local difficulty landscape.">
+  <meta name="twitter:image" content="https://peter-peng-w.github.io/scpo/static/images/og_image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [ ['\\(', '\\)'] ],
+        displayMath: [ ['\\[', '\\]'] ]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://peter-peng-w.github.io/">Peng Wang</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://zdchu.github.io/">Zhendong Chu</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://chengshuai.me/">Chengshuai Shi</a><sup>2</sup>,</span>
+            <span class="author-block">Matthias Poloczek<sup>3,*</sup>,</span>
+            <span class="author-block"><a href="https://cshen317.github.io/">Cong Shen</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://jing-yang7.github.io/">Jing Yang</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Virginia,</span>
+            <span class="author-block"><sup>2</sup>Princeton University,</span>
+            <span class="author-block"><sup>3</sup>Databricks</span>
+          </div>
+
+          <div class="publication-authors publication-note">
+            <span class="author-block"><sup>*</sup>This research does not relate to Matthias&rsquo; work at Amazon and Databricks.</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="publication-venue">NeurIPS 2026</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="./static/pdfs/scpo_neurips2026.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- When the code is pushed: add href="https://github.com/peter-peng-w/SCPO",
+                   drop is-coming-soon and aria-disabled, and restore the footer GitHub icon. -->
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark is-coming-soon"
+                   aria-disabled="true">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (coming soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#BibTeX"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-quote-left"></i></span>
+                  <span>BibTeX</span>
+                </a>
+              </span>
+              <!-- arXiv / OpenReview / Poster / Slides buttons can be added here. -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="table-figure">
+        <a href="./static/images/scpo_overview.png" target="_blank" rel="noopener"><img class="fig-img" src="./static/images/scpo_overview.png" alt="Overview diagram of SCPO. Left: a heterogeneous prompt batch in which prompts carry different skill labels (for example Area, Proportion, Equation, Modulo, Probability) and reach high, medium or low success rates over M rollouts. Middle: existing baselines; GRPO uses only the target prompt&#x27;s own rollouts, REINFORCE++ aggregates all rollouts in the batch, and JSPO adaptively shrinks the target prompt mean toward the global batch mean. Right: SCPO aggregates over prompts that share skills with the target prompt, giving the baseline b equals (1 minus lambda) times the prompt mean plus lambda times the group target mu_c."></a>
+        <p class="fig-hint is-hidden-tablet">Tap the figure to view it at full size.</p>
+        <figcaption class="figure-caption">
+          <b>Figure 1.</b> <strong>Overview of SCPO.</strong> <strong>(Left)</strong> A training batch is essentially heterogeneous as prompts span diverse reasoning skills with reward distributions that differ substantially across skills. <strong>(Middle)</strong> Existing critic-free baselines aggregate over different scopes, for example, GRPO uses only the target prompt's own rollouts, REINFORCE++ averages over the entire batch, and JSPO adaptively shrinks the prompt mean toward the global batch mean &ndash; but all treat aggregated prompts as exchangeable. <strong>(Right)</strong> SCPO instead shrinks each prompt's on-policy mean \(\bar r(x_i)\) toward a group-consistent target \(\mu_c\) defined by shared skills, yielding the baseline \(b_i^{\mathrm{SCPO}} = (1-\lambda_i^c)\,\bar r(x_i) + \lambda_i^c\,\mu_c\).
+        </figcaption>
+      </figure>
+      <h2 class="subtitle has-text-centered tldr">
+        <strong>TL;DR:</strong> We propose Skill-Coupled Policy Optimization (SCPO), a group-aware baseline estimation framework for critic-free RLVR. Instead of a global baseline, SCPO performs shrinkage toward skill-coupled group baselines, thereby aligning the baseline with the local difficulty landscape.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Reinforcement learning with verifiable rewards (RLVR) has become a standard paradigm for post-training large language models on reasoning tasks. To avoid training explicit critics, methods such as GRPO estimate advantages from sparse on-policy rollouts, making baseline accuracy critical for effective optimization. In this work, we argue that commonly used baselines, whether relying on prompt-local averages or shrinking toward a single global mean, are statistically suboptimal for reasoning domains. By enforcing a uniform prior, these methods overlook structured heterogeneity in task difficulty and correlations among related problems, leading to biased and noisy advantage estimates. To address this, we propose <em>Skill-Coupled Policy Optimization</em> (SCPO), a structured baseline estimation framework that couples value estimation across tasks sharing similar reasoning skills. Instead of a global baseline, SCPO performs shrinkage toward skill-coupled group baselines, thereby aligning the baseline with the local difficulty landscape. To further stabilize these baselines with limited on-policy data, SCPO incorporates a lightweight history tracker. Experiments across diverse models and tasks show that SCPO consistently improves training stability and performance over both prompt-level and global shrinkage baselines. Code is available at <a class="nowrap-desktop" href="https://github.com/peter-peng-w/SCPO">https://github.com/peter-peng-w/SCPO</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>A standard practice in critic-free RLVR is to use the prompt-level mean accuracy computed from \(M\) on-policy rollouts as the baseline; however, this estimator becomes highly noisy when \(M\) is small. Recent work has made progress by improving the baseline through <em>cross-prompt aggregation</em>, pooling reward statistics across prompts to reduce finite-sample variance. However, existing cross-prompt aggregation methods implicitly treat aggregated prompts as statistically <em>homogeneous</em>. In reasoning datasets, prompts often involve different skills and difficulty levels.</p>
+          <h3 class="title is-4">Prompt Grouping by Semantics and Skills</h3>
+          <p>To account for this skill-conditioned heterogeneity, we organize prompts into groups around shared reasoning skills, using skill annotations or semantic similarity to identify related tasks. To provide stable updates across frequent and rare groups, we construct each training batch by first sampling a subset of groups and then sampling prompts within each selected group. At each iteration, we sample \(G\) groups and draw \(P\) prompts per group, yielding a batch of \(B = G \cdot P\) prompts.</p>
+          <h3 class="title is-4">Within-Group Shrinkage Baselines</h3>
+          <p>For a prompt \(x_i\) sampled from group \(c\), let \(y_i^j\sim\pi_\theta(\cdot\mid x_i)\) be its \(j\)-th on-policy rollout with reward \(r_i^j\), for \(j=1,\ldots,M\). Its mean reward is \(\bar r(x_i)=\frac{1}{M}\sum_{j=1}^{M}r_i^j\). Let \(\mu_c\) denote the shrinkage target for group \(c\). SCPO combines the two estimates as
+          \[
+          b_i^{\mathrm{SCPO}} = (1-\hat\lambda_i^c)\,\bar r(x_i) + \hat\lambda_i^c\,\mu_c,
+          \]
+          where \(\hat\lambda_i^c\in[0,1]\) is the estimated shrinkage weight. The advantage of rollout \(j\) is \(A_{i,j}=r_i^j-b_{i,j}^{\mathrm{SCPO}}\), with \(b_{i,j}^{\mathrm{SCPO}}=b_i^{\mathrm{SCPO}}\) when using the full prompt mean.</p>
+          <p><strong>Leave-one-out stabilization.</strong> Reusing a rollout's reward in the means that form its baseline can bias the policy-gradient estimate. We thus apply the leave-one-out (LOO) principle to both means to avoid this direct reuse. For \(M&gt;1\), the prompt-level LOO mean for rollout \(j\) is
+          \[
+          \bar r^{-j}(x_i) = \frac{1}{M-1}\sum_{k\neq j}r_i^k.
+          \]
+          We likewise form a LOO group target \(\mu_{c,-i}\) using the same window as \(\mu_c\) and excluding the current-batch rollouts of \(x_i\). The resulting baseline is \(b_{i,j}^{\mathrm{SCPO}}=(1-\hat\lambda_i^c)\,\bar r^{-j}(x_i)+\hat\lambda_i^c\,\mu_{c,-i}\).</p>
+          <p>With few rollouts per prompt, sharing reward information across related prompts can reduce estimation variance. Shrinking toward a shared target can also introduce bias when expected rewards vary within a group. James&ndash;Stein shrinkage motivates a weight that adapts to this bias&ndash;variance trade off. For \(M&gt;1\) and \(P&gt;1\), our plug-in coefficient is
+          \[
+          \hat\lambda_i^c
+          = \frac{\hat\sigma_i^2}{\hat\sigma_i^2+\hat S_c^2}.
+          \]
+          We set \(\hat\lambda_i^c=0\) when both variance estimates vanish. Let \(\mathcal B_c\) denote the \(P\) prompts sampled from group \(c\) in the current batch, with mean \(\bar r_c^{\mathrm{cur}}=\frac{1}{P}\sum_{x\in\mathcal B_c}\bar r(x)\). The two variance estimates are
+          \[
+          \hat\sigma_i^2
+          = \frac{1}{M(M-1)}
+          \sum_{j=1}^{M}\bigl(r_i^j-\bar r(x_i)\bigr)^2,
+          \]
+          \[
+          \hat S_c^2
+          = \frac{1}{P-1}
+          \sum_{x\in\mathcal B_c}\bigl(\bar r(x)-\bar r_c^{\mathrm{cur}}\bigr)^2.
+          \]
+          Greater sampling noise relative to within-group dispersion places more weight on the group target.</p>
+          <h3 class="title is-4">History-Based Group Targets</h3>
+          <p>Within-group shrinkage reduces mismatch relative to global aggregation, but group targets can remain noisy when \(P\) and \(M\) are small. SCPO therefore maintains a lightweight <em>group value tracker</em> that aggregates recent group-level reward statistics across iterations to stabilize \(\mu_c\). We maintain, for each group \(c\), a buffer that stores recent prompt-rollout tuples whose group membership includes \(c\) and whose generation time lies within the most recent \(W_t\) training steps. The group target \(\mu_c(t)\) is computed by aggregating reward statistics over this window, \(\mathcal{W}(t) := \{t-W_t+1,\ldots,t\}\), giving each retained rollout equal weight. The window limits how long rewards from earlier policies can affect the target. This increases the effective sample size for each group target, incurring negligible computational overhead. The same rollout history supports an optional curriculum that selects a difficulty bin within each sampled skill group using per-prompt accuracy estimates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <!-- Main results -->
+    <div class="content has-text-justified">
+      <h3 class="title is-4">Main Results</h3>
+      <p>Table 1 compares SCPO with GRPO, REINFORCE++, and JSPO on Qwen2.5-Math-1.5B and Qwen2.5-Math-7B. <em>SCPO achieves the highest macro-average accuracy at both scales</em> over three training seeds. At 7B, it reaches \((46.43 \pm 0.52)\%\), exceeding GRPO and JSPO by 1.41 and 1.33 percentage points, respectively. At 1.5B, it reaches \((39.98 \pm 0.60)\%\) with similar gains. Although all compared methods are post-trained on MATH, SCPO leads on AIME&nbsp;2024 and AIME&nbsp;2025, the two benchmarks with the lowest base-model accuracies at both scales.</p>
+    </div>
+    <figure class="table-figure">
+      <figcaption class="figure-caption table-caption">
+        <b>Table 1.</b> Accuracy (%) on six math benchmarks. Subscripts give standard deviations across three seeds (evaluation seeds for fixed checkpoints and training seeds for post-training runs). Avg. is the per-seed macro-average. The best and second-best post-training scores in each block are <strong>bolded</strong> and <u>underlined</u>, respectively.
+      </figcaption>
+      <div class="table-container">
+        <table class="table is-bordered is-narrow is-hoverable results-table" id="tab-bench-scores">
+          <thead>
+            <tr><th><strong>Method</strong></th><th class="has-text-centered has-text-weight-normal">AIME 24</th><th class="has-text-centered has-text-weight-normal">AIME 25</th><th class="has-text-centered has-text-weight-normal">AMC 23</th><th class="has-text-centered has-text-weight-normal">MATH-500</th><th class="has-text-centered has-text-weight-normal">Minerva</th><th class="has-text-centered has-text-weight-normal">Olympiad</th><th class="has-text-centered"><strong>Avg.</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="8" class="has-text-centered"><em>Qwen2.5-Math-1.5B</em></td></tr>
+            <tr><td>Base</td><td class="has-text-centered">7.7<sub class="std">0.7</sub></td><td class="has-text-centered">3.8<sub class="std">0.3</sub></td><td class="has-text-centered">31.8<sub class="std">1.2</sub></td><td class="has-text-centered">34.4<sub class="std">2.1</sub></td><td class="has-text-centered">12.0<sub class="std">1.0</sub></td><td class="has-text-centered">22.5<sub class="std">1.1</sub></td><td class="has-text-centered">18.73<sub class="std">0.67</sub></td></tr>
+            <tr><td>GRPO</td><td class="has-text-centered"><u>15.5</u><sub class="std">0.4</sub></td><td class="has-text-centered">11.0<sub class="std">1.1</sub></td><td class="has-text-centered">54.3<sub class="std">1.4</sub></td><td class="has-text-centered"><strong>76.1</strong><sub class="std">0.4</sub></td><td class="has-text-centered"><u>35.7</u><sub class="std">0.8</sub></td><td class="has-text-centered">38.3<sub class="std">0.4</sub></td><td class="has-text-centered">38.49<sub class="std">0.36</sub></td></tr>
+            <tr><td>REINFORCE++</td><td class="has-text-centered">14.7<sub class="std">0.4</sub></td><td class="has-text-centered">10.6<sub class="std">1.2</sub></td><td class="has-text-centered">55.2<sub class="std">1.0</sub></td><td class="has-text-centered">74.5<sub class="std">0.8</sub></td><td class="has-text-centered">33.1<sub class="std">0.3</sub></td><td class="has-text-centered">37.4<sub class="std">0.6</sub></td><td class="has-text-centered">37.62<sub class="std">0.45</sub></td></tr>
+            <tr><td>JSPO</td><td class="has-text-centered">15.3<sub class="std">0.3</sub></td><td class="has-text-centered"><u>11.9</u><sub class="std">1.0</sub></td><td class="has-text-centered"><u>56.3</u><sub class="std">0.7</sub></td><td class="has-text-centered">75.9<sub class="std">0.8</sub></td><td class="has-text-centered">35.4<sub class="std">0.3</sub></td><td class="has-text-centered"><u>38.7</u><sub class="std">0.9</sub></td><td class="has-text-centered"><u>38.92</u><sub class="std">0.32</sub></td></tr>
+            <tr class="ours"><td><strong>SCPO (ours)</strong></td><td class="has-text-centered"><strong>16.8</strong><sub class="std">0.9</sub></td><td class="has-text-centered"><strong>12.6</strong><sub class="std">1.3</sub></td><td class="has-text-centered"><strong>58.3</strong><sub class="std">0.5</sub></td><td class="has-text-centered"><u>76.0</u><sub class="std">0.4</sub></td><td class="has-text-centered"><strong>36.4</strong><sub class="std">1.0</sub></td><td class="has-text-centered"><strong>39.9</strong><sub class="std">0.6</sub></td><td class="has-text-centered"><strong>39.98</strong><sub class="std">0.60</sub></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td><span class="has-text-grey">Instruct</span></td><td class="has-text-centered">10.7<sub class="std">0.6</sub></td><td class="has-text-centered">9.4<sub class="std">0.9</sub></td><td class="has-text-centered">53.9<sub class="std">0.5</sub></td><td class="has-text-centered">75.4<sub class="std">0.3</sub></td><td class="has-text-centered">33.7<sub class="std">0.8</sub></td><td class="has-text-centered">40.2<sub class="std">0.3</sub></td><td class="has-text-centered">37.25<sub class="std">0.15</sub></td></tr>
+            <tr><td><span class="has-text-grey">Oat-Zero</span></td><td class="has-text-centered">16.3<sub class="std">0.3</sub></td><td class="has-text-centered">10.7<sub class="std">0.5</sub></td><td class="has-text-centered">55.0<sub class="std">0.5</sub></td><td class="has-text-centered">74.6<sub class="std">0.5</sub></td><td class="has-text-centered">35.3<sub class="std">1.2</sub></td><td class="has-text-centered">37.7<sub class="std">0.3</sub></td><td class="has-text-centered">38.25<sub class="std">0.23</sub></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group-row"><td colspan="8" class="has-text-centered"><em>Qwen2.5-Math-7B</em></td></tr>
+            <tr><td>Base</td><td class="has-text-centered">11.5<sub class="std">1.0</sub></td><td class="has-text-centered">5.2<sub class="std">0.4</sub></td><td class="has-text-centered">36.1<sub class="std">0.7</sub></td><td class="has-text-centered">47.7<sub class="std">3.2</sub></td><td class="has-text-centered">15.1<sub class="std">1.5</sub></td><td class="has-text-centered">15.6<sub class="std">1.9</sub></td><td class="has-text-centered">21.88<sub class="std">1.14</sub></td></tr>
+            <tr><td>GRPO</td><td class="has-text-centered"><u>29.2</u><sub class="std">1.2</sub></td><td class="has-text-centered"><u>13.8</u><sub class="std">0.4</sub></td><td class="has-text-centered">60.6<sub class="std">0.8</sub></td><td class="has-text-centered">80.7<sub class="std">0.5</sub></td><td class="has-text-centered">41.2<sub class="std">0.6</sub></td><td class="has-text-centered"><u>44.5</u><sub class="std">0.9</sub></td><td class="has-text-centered">45.02<sub class="std">0.64</sub></td></tr>
+            <tr><td>REINFORCE++</td><td class="has-text-centered">27.4<sub class="std">2.2</sub></td><td class="has-text-centered">12.5<sub class="std">1.4</sub></td><td class="has-text-centered">58.8<sub class="std">0.6</sub></td><td class="has-text-centered">79.6<sub class="std">0.4</sub></td><td class="has-text-centered">40.3<sub class="std">1.2</sub></td><td class="has-text-centered">42.7<sub class="std">0.8</sub></td><td class="has-text-centered">43.55<sub class="std">0.83</sub></td></tr>
+            <tr><td>JSPO</td><td class="has-text-centered">26.9<sub class="std">2.6</sub></td><td class="has-text-centered">11.8<sub class="std">0.4</sub></td><td class="has-text-centered"><strong>63.8</strong><sub class="std">2.0</sub></td><td class="has-text-centered"><strong>81.5</strong><sub class="std">0.9</sub></td><td class="has-text-centered"><strong>42.7</strong><sub class="std">0.5</sub></td><td class="has-text-centered">43.9<sub class="std">1.0</sub></td><td class="has-text-centered"><u>45.10</u><sub class="std">0.45</sub></td></tr>
+            <tr class="ours"><td><strong>SCPO (ours)</strong></td><td class="has-text-centered"><strong>31.8</strong><sub class="std">1.1</sub></td><td class="has-text-centered"><strong>15.6</strong><sub class="std">0.8</sub></td><td class="has-text-centered"><u>63.2</u><sub class="std">0.6</sub></td><td class="has-text-centered"><u>81.0</u><sub class="std">0.4</sub></td><td class="has-text-centered"><u>41.8</u><sub class="std">0.9</sub></td><td class="has-text-centered"><strong>45.2</strong><sub class="std">0.5</sub></td><td class="has-text-centered"><strong>46.43</strong><sub class="std">0.52</sub></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td><span class="has-text-grey">Instruct</span></td><td class="has-text-centered">11.1<sub class="std">0.3</sub></td><td class="has-text-centered">10.0<sub class="std">1.0</sub></td><td class="has-text-centered">57.8<sub class="std">0.6</sub></td><td class="has-text-centered">83.4<sub class="std">0.6</sub></td><td class="has-text-centered">41.3<sub class="std">0.6</sub></td><td class="has-text-centered">41.9<sub class="std">0.5</sub></td><td class="has-text-centered">40.92<sub class="std">0.17</sub></td></tr>
+            <tr><td><span class="has-text-grey">Oat-Zero</span></td><td class="has-text-centered">30.8<sub class="std">0.6</sub></td><td class="has-text-centered">11.6<sub class="std">0.3</sub></td><td class="has-text-centered">65.2<sub class="std">0.4</sub></td><td class="has-text-centered">79.7<sub class="std">0.5</sub></td><td class="has-text-centered">40.5<sub class="std">0.3</sub></td><td class="has-text-centered">43.2<sub class="std">0.1</sub></td><td class="has-text-centered">45.17<sub class="std">0.26</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <!-- Training dynamics -->
+    <div class="content has-text-justified">
+      <h3 class="title is-4">Training Dynamics</h3>
+      <p>Figures 2 and 3 track evaluation performance over training for three representative benchmarks, AIME&nbsp;2024, AMC&nbsp;23, and MATH-500, under different critic-free baseline estimators. In the runs shown, SCPO finishes ahead of GRPO and JSPO on AIME&nbsp;2024 and AMC&nbsp;23 at both model scales, while remaining competitive on MATH-500.</p>
+    </div>
+    <figure class="table-figure">
+      <div class="columns is-centered">
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_1.5b_aime24.png" alt="Line plot of AIME 2024 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-1.5B" loading="lazy">
+        </div>
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_1.5b_amc23.png" alt="Line plot of AMC 23 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-1.5B" loading="lazy">
+        </div>
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_1.5b_math500.png" alt="Line plot of MATH-500 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-1.5B" loading="lazy">
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        <b>Figure 2.</b> Evaluation accuracy over training for <em>Qwen2.5-Math-1.5B</em>. Each curve shows a single training run.
+      </figcaption>
+    </figure>
+    <figure class="table-figure">
+      <div class="columns is-centered">
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_7b_aime24.png" alt="Line plot of AIME 2024 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-7B" loading="lazy">
+        </div>
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_7b_amc23.png" alt="Line plot of AMC 23 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-7B" loading="lazy">
+        </div>
+        <div class="column is-one-third">
+          <img class="fig-img" src="./static/images/curves_7b_math500.png" alt="Line plot of MATH-500 accuracy (%) over training steps for GRPO, JSPO and SCPO on Qwen2.5-Math-7B" loading="lazy">
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        <b>Figure 3.</b> Evaluation accuracy over training for <em>Qwen2.5-Math-7B</em>. Each curve shows a single training run.
+      </figcaption>
+    </figure>
+
+    <!-- Analysis -->
+    <div class="content has-text-justified">
+      <p>As shown in Figure 4(a), SCPO maintains a consistently larger mean \(\lambda\), placing more weight on its skill-group target than JSPO places on its batch-level target. We report single training runs in the skill-label study and the ablations below, with GRPO (38.4%, 44.8%) and JSPO (39.1%, 45.0%) as references at 1.5B and 7B. We retrain SCPO at 1.5B after perturbing the original skill labels (Figure 4(b)). Shuffled and random labels yield 39.2% and 39.1%, close to the single-run JSPO reference (39.1%).</p>
+    </div>
+    <figure class="table-figure">
+      <div class="columns is-centered">
+        <div class="column is-5">
+          <img class="fig-img" src="./static/images/lambda_coeff.png" alt="Line plot of the mean shrinkage coefficient lambda over training steps for SCPO and JSPO on Qwen2.5-Math-1.5B, with shaded bands" loading="lazy">
+          <p class="subfigure-caption">(a) Mean shrinkage coefficient over training</p>
+        </div>
+        <div class="column is-5">
+          <img class="fig-img" src="./static/images/skill_label_macro_acc.png" alt="Dot plot of macro-average accuracy (%) of SCPO on Qwen2.5-Math-1.5B with original, 10% replaced, 30% replaced, shuffled and random skill labels, with a dashed vertical line at the JSPO reference" loading="lazy">
+          <p class="subfigure-caption">(b) Accuracy under skill-label perturbations</p>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        <b>Figure 4.</b> Shrinkage dynamics and skill-label sensitivity for <em>Qwen2.5-Math-1.5B</em>. The shaded bands in (a) come from smoothing the coefficient traces. Each dot in (b) shows the macro-average from one training run, and the dashed line marks the single-run JSPO reference (39.1%).
+      </figcaption>
+    </figure>
+
+    <!-- Ablation -->
+    <div class="content has-text-justified">
+      <h3 class="title is-4">Ablation Studies</h3>
+      <p>The core design choice in SCPO is the prompt grouping that defines \(c\), since it determines which prompts contribute to each shrinkage target. We compare three ways to form groups (Table 2). <strong>Subject groups</strong> (coarse-grained, 7 groups) use the dataset-provided MATH subject categories (e.g., Algebra, Geometry, Number Theory) directly as group labels, requiring no clustering or LLM annotation. <strong>\(k\)-means embedding groups</strong> (e.g., \(k=64\) groups) cluster prompts via \(k\)-means over their text embeddings. <strong>Skill groups</strong> (default, &sim;100 groups) use metacognitive skill labels predicted by prompting an external LLM.</p>
+    </div>
+    <figure class="table-figure">
+      <figcaption class="figure-caption table-caption">
+        <b>Table 2.</b> <strong>Grouping, history tracking, and accuracy-bin sampling.</strong> Accuracy (%) from one training run per configuration. All variants use \(W=75\) except the current-batch target (\(W=0\)). Skill + Bins samples bins uniformly, and CL uses max-entropy bin selection. For binned variants, #Groups counts skill&ndash;bin pairs. The best and second-best distinct scores in each column and model block are <strong>bolded</strong> and <u>underlined</u>.
+      </figcaption>
+      <div class="table-container">
+        <table class="table is-bordered is-narrow is-hoverable results-table" id="tab-grouping-analysis">
+          <thead>
+            <tr><th><strong>Configuration</strong></th><th class="has-text-centered"><strong>#Groups</strong></th><th class="has-text-centered has-text-weight-normal">AIME 24</th><th class="has-text-centered has-text-weight-normal">AIME 25</th><th class="has-text-centered has-text-weight-normal">AMC 23</th><th class="has-text-centered has-text-weight-normal">MATH-500</th><th class="has-text-centered has-text-weight-normal">Minerva</th><th class="has-text-centered has-text-weight-normal">Olympiad</th><th class="has-text-centered"><strong>Avg.</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="9" class="has-text-centered"><em>Qwen2.5-Math-1.5B</em></td></tr>
+            <tr><td>\(k\)-means</td><td class="has-text-centered">64</td><td class="has-text-centered">14.4</td><td class="has-text-centered">11.4</td><td class="has-text-centered">56.9</td><td class="has-text-centered">75.4</td><td class="has-text-centered"><u>36.3</u></td><td class="has-text-centered">39.0</td><td class="has-text-centered">38.9</td></tr>
+            <tr><td>Subject</td><td class="has-text-centered">7</td><td class="has-text-centered">15.2</td><td class="has-text-centered">11.9</td><td class="has-text-centered">57.5</td><td class="has-text-centered">75.4</td><td class="has-text-centered">36.0</td><td class="has-text-centered">39.7</td><td class="has-text-centered">39.3</td></tr>
+            <tr><td>Skill (\(W=0\))</td><td class="has-text-centered">&sim;100</td><td class="has-text-centered">15.8</td><td class="has-text-centered">11.8</td><td class="has-text-centered">56.1</td><td class="has-text-centered"><strong>77.2</strong></td><td class="has-text-centered">35.5</td><td class="has-text-centered"><u>39.9</u></td><td class="has-text-centered">39.4</td></tr>
+            <tr><td>Skill (\(W=75\))</td><td class="has-text-centered">&sim;100</td><td class="has-text-centered">16.0</td><td class="has-text-centered">11.4</td><td class="has-text-centered"><strong>58.3</strong></td><td class="has-text-centered">76.4</td><td class="has-text-centered">36.0</td><td class="has-text-centered"><strong>40.4</strong></td><td class="has-text-centered">39.7</td></tr>
+            <tr><td>Skill + Bins</td><td class="has-text-centered">&sim;300</td><td class="has-text-centered"><u>16.6</u></td><td class="has-text-centered"><u>13.4</u></td><td class="has-text-centered"><u>58.1</u></td><td class="has-text-centered"><u>76.5</u></td><td class="has-text-centered"><strong>36.4</strong></td><td class="has-text-centered">39.7</td><td class="has-text-centered"><u>40.1</u></td></tr>
+            <tr class="ours"><td>Skill + Bins + CL</td><td class="has-text-centered">&sim;300</td><td class="has-text-centered"><strong>17.9</strong></td><td class="has-text-centered"><strong>15.0</strong></td><td class="has-text-centered">57.8</td><td class="has-text-centered"><u>76.5</u></td><td class="has-text-centered"><strong>36.4</strong></td><td class="has-text-centered">39.8</td><td class="has-text-centered"><strong>40.6</strong></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group-row"><td colspan="9" class="has-text-centered"><em>Qwen2.5-Math-7B</em></td></tr>
+            <tr><td>\(k\)-means</td><td class="has-text-centered">64</td><td class="has-text-centered">31.2</td><td class="has-text-centered">15.0</td><td class="has-text-centered">60.6</td><td class="has-text-centered">81.1</td><td class="has-text-centered">42.6</td><td class="has-text-centered">43.7</td><td class="has-text-centered">45.7</td></tr>
+            <tr><td>Subject</td><td class="has-text-centered">7</td><td class="has-text-centered">28.0</td><td class="has-text-centered"><strong>18.3</strong></td><td class="has-text-centered">61.8</td><td class="has-text-centered">80.0</td><td class="has-text-centered">42.0</td><td class="has-text-centered">44.5</td><td class="has-text-centered">45.8</td></tr>
+            <tr><td>Skill (\(W=0\))</td><td class="has-text-centered">&sim;100</td><td class="has-text-centered"><u>32.0</u></td><td class="has-text-centered">14.9</td><td class="has-text-centered">62.9</td><td class="has-text-centered">80.8</td><td class="has-text-centered">42.1</td><td class="has-text-centered">44.2</td><td class="has-text-centered">46.2</td></tr>
+            <tr><td>Skill (\(W=75\))</td><td class="has-text-centered">&sim;100</td><td class="has-text-centered"><strong>32.3</strong></td><td class="has-text-centered">15.8</td><td class="has-text-centered">63.5</td><td class="has-text-centered">81.2</td><td class="has-text-centered">41.5</td><td class="has-text-centered"><strong>45.0</strong></td><td class="has-text-centered">46.6</td></tr>
+            <tr><td>Skill + Bins</td><td class="has-text-centered">&sim;300</td><td class="has-text-centered"><u>32.0</u></td><td class="has-text-centered"><u>16.2</u></td><td class="has-text-centered"><u>64.5</u></td><td class="has-text-centered"><u>81.8</u></td><td class="has-text-centered"><u>43.6</u></td><td class="has-text-centered"><u>44.6</u></td><td class="has-text-centered"><u>47.1</u></td></tr>
+            <tr class="ours"><td>Skill + Bins + CL</td><td class="has-text-centered">&sim;300</td><td class="has-text-centered">31.8</td><td class="has-text-centered"><u>16.2</u></td><td class="has-text-centered"><strong>67.3</strong></td><td class="has-text-centered"><strong>83.5</strong></td><td class="has-text-centered"><strong>44.1</strong></td><td class="has-text-centered">44.4</td><td class="has-text-centered"><strong>47.9</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <!-- Science QA -->
+    <div class="content has-text-justified">
+      <h3 class="title is-4">Scientific Multiple-Choice Reasoning</h3>
+      <p>To evaluate SCPO in a second reasoning setting, we post-train Qwen3-0.6B on the combined training splits of ARC-Challenge and OpenBookQA. We evaluate on the in-distribution test splits and on GPQA-Diamond, which is held out from Science QA post-training. As shown in Table 3, SCPO improves average accuracy across the three benchmarks by 2.2 percentage points over GRPO and 1.5 over JSPO. <em>The largest gain is on GPQA-Diamond</em>, where the model post-trained with SCPO reaches 28.5% accuracy, 3.5 and 1.7 points above GRPO and JSPO, respectively.</p>
+    </div>
+    <figure class="table-figure">
+      <figcaption class="figure-caption table-caption">
+        <b>Table 3.</b> <strong>Results on Science QA.</strong> Accuracy (%) on ARC-Challenge, OpenBookQA, and held-out GPQA-Diamond. Each post-training method uses \(400\) steps with \(M=8\) rollouts per prompt. Avg. is the macro-average. The best and second-best post-training scores are <strong>bolded</strong> and <u>underlined</u>, respectively.
+      </figcaption>
+      <div class="table-container">
+        <table class="table is-bordered is-narrow is-hoverable results-table" id="tab-mcqa-results">
+          <thead>
+            <tr><th><strong>Method</strong></th><th class="has-text-centered"><strong>Grouping</strong></th><th class="has-text-centered"><strong>#Groups</strong></th><th class="has-text-centered has-text-weight-normal">ARC-C</th><th class="has-text-centered has-text-weight-normal">OpenBookQA</th><th class="has-text-centered has-text-weight-normal">GPQA-Diamond (OOD)</th><th class="has-text-centered"><strong>Avg.</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="7" class="has-text-centered"><em>Qwen3-0.6B</em></td></tr>
+            <tr><td>Base</td><td class="has-text-centered">&ndash;</td><td class="has-text-centered">&ndash;</td><td class="has-text-centered">69.3</td><td class="has-text-centered">64.4</td><td class="has-text-centered">23.3</td><td class="has-text-centered">52.3</td></tr>
+            <tr><td>GRPO</td><td class="has-text-centered">&ndash;</td><td class="has-text-centered">&ndash;</td><td class="has-text-centered">75.1</td><td class="has-text-centered">78.1</td><td class="has-text-centered">25.0</td><td class="has-text-centered">59.4</td></tr>
+            <tr><td>JSPO</td><td class="has-text-centered">Batch</td><td class="has-text-centered">1</td><td class="has-text-centered"><u>75.3</u></td><td class="has-text-centered"><u>78.3</u></td><td class="has-text-centered"><u>26.8</u></td><td class="has-text-centered"><u>60.1</u></td></tr>
+            <tr class="ours"><td><strong>SCPO (ours)</strong></td><td class="has-text-centered">Skill</td><td class="has-text-centered">20</td><td class="has-text-centered"><strong>76.5</strong></td><td class="has-text-centered"><strong>79.8</strong></td><td class="has-text-centered"><strong>28.5</strong></td><td class="has-text-centered"><strong>61.6</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{wang2026scpo,
+  title     = {Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation},
+  author    = {Wang, Peng and Chu, Zhendong and Shi, Chengshuai and Poloczek, Matthias and Shen, Cong and Yang, Jing},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="./static/pdfs/scpo_neurips2026.pdf" aria-label="Paper PDF">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+            href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            It is adapted from the <a href="https://nerfies.github.io/">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
