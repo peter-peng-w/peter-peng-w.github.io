@@ -27,9 +27,11 @@
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/scpo-anim.css">
   <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
 
   <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/scpo-anim.js"></script>
 
   <script>
     MathJax = {
@@ -129,6 +131,146 @@
     </div>
   </div>
 </section>
+
+<!-- scpo-anim:begin -->
+<section class="section sa-section" id="how-it-works">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">How SCPO sets the baseline</h2>
+    <p class="sa-lead">Figure 1, step by step, on a small illustrative batch. Exact definitions are in <a href="#method">Method</a>.</p>
+    <div class="sa" id="scpo-anim" role="region" aria-label="How SCPO sets the baseline: illustrative animation">
+      <script>(c=>{c.add('js');addEventListener('load',()=>window.SCPOAnim||c.remove('js'))})(document.currentScript.parentNode.classList);</script>
+      <p class="sa-nojs">This step-by-step animation needs JavaScript. Figure 1 above shows the same idea, and the Method section below gives the formulas.</p>
+      <div class="sa-ui">
+        <div class="sa-head">
+          <span class="tag is-warning is-light sa-tag">Illustrative example</span>
+          <span class="sa-count" id="sa-count" aria-hidden="true">01 / 07</span>
+        </div>
+        <div class="sa-body">
+          <div class="sa-panel">
+            <ol class="sa-steps sa-stack">
+              <li class="sa-step is-current" data-step="1" data-say="A batch samples skill groups, then prompts in each. Each prompt gets M = 8 rollouts, scored 1 if correct or 0 if wrong. Success rates differ by skill.">
+                <h3 class="sa-step-title">A batch of mixed skills</h3>
+                <p class="sa-cap">A batch samples skill groups, then prompts in each. Each prompt gets \(M=8\) rollouts, scored 1 (✓) or 0 (✗). Success rates differ by skill.</p>
+              </li>
+              <li class="sa-step" data-step="2" data-say="GRPO's baseline is the prompt's own mean, r-bar. With only M = 8 rollouts it is noisy: the shaded curve, centred on r-bar with standard deviation sigma-hat, sketches the estimated spread of r-bar over fresh rollouts.">
+                <h3 class="sa-step-title">GRPO: each prompt's own mean</h3>
+                <p class="sa-cap">GRPO's baseline is the prompt's own mean \(\bar r(x_i)\). With only \(M=8\) rollouts it is noisy: the shaded curve sketches its estimated spread over fresh rollouts.</p>
+              </li>
+              <li class="sa-step" data-step="3" data-say="REINFORCE++ gives every prompt the batch mean, shown as grey triangles. JSPO-style shrinkage pulls each baseline toward it, shown as hollow triangles: Circle area's moves away from its Area group.">
+                <h3 class="sa-step-title">One mean for the whole batch</h3>
+                <p class="sa-cap">REINFORCE++ gives every prompt the batch mean (grey ▲). JSPO-style shrinkage pulls each baseline toward it (△): Circle area's moves away from its Area group.</p>
+              </li>
+              <li class="sa-step" data-step="4" data-say="SCPO gives each skill group a target mu-c, the solid line. The weight lambda-hat grows with the darker core of a prompt's shaded curve, plus or minus sigma-hat, relative to its group's band, plus or minus S-hat-c.">
+                <h3 class="sa-step-title">SCPO: a target per skill group</h3>
+                <p class="sa-cap">SCPO gives each skill group a target \(\mu_c\) (solid line). The weight \(\hat\lambda_i^c\) grows with the curve's darker core \((\pm\hat\sigma_i)\) relative to the band \((\pm\hat S_c)\).</p>
+              </li>
+              <li class="sa-step" data-step="5" data-say="Each baseline triangle slides the fraction lambda-hat of the way from r-bar to its group's mu-c. Circle area's baseline now rises toward its Area peers.">
+                <h3 class="sa-step-title">Shrink toward the group target</h3>
+                <p class="sa-cap">Each baseline ▲ slides the fraction \(\hat\lambda_i^c\) of the way from \(\bar r(x_i)\) to its group's \(\mu_c\). Circle area's baseline now rises toward its Area peers.</p>
+              </li>
+              <li class="sa-step" data-step="6" data-say="A tracker pools each group's most recent steps into mu-c of t. Dropping the oldest limits how long earlier policies affect the target. Toy window: 4 steps; paper: 75.">
+                <h3 class="sa-step-title">Steady the target with history</h3>
+                <p class="sa-cap">A tracker pools each group's last \(W_t\) steps into \(\mu_c(t)\). Dropping the oldest limits how long earlier policies affect the target. Toy: \(W_t=4\); paper: \(W=75\).</p>
+              </li>
+              <li class="sa-step" data-step="7" data-say="A rollout's advantage is its reward minus the baseline: the green length for a correct rollout, the red length for a wrong one. SCPO changes the baseline; the policy update stays standard.">
+                <h3 class="sa-step-title">Advantage: reward minus baseline</h3>
+                <p class="sa-cap">A rollout's advantage is its reward minus the baseline: green length for ✓, red for ✗. SCPO changes the baseline; the policy update stays standard.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="sa-figure">
+            <svg id="sa-svg" class="sa-svg" role="img" focusable="false" aria-label="Illustrative diagram. The step caption describes the current step."></svg>
+            <ul class="sa-legend" aria-label="Legend">
+              <li data-from="1"><svg class="sa-g" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#3D9A10"/><circle cx="19" cy="6" r="4.5" fill="#fff" stroke="#D2232A" stroke-width="1.4"/><path d="M17 4l4 4M21 4l-4 4" stroke="#D2232A" stroke-width="1.3"/></svg>rollout ✓ / ✗</li>
+              <li data-from="2"><svg class="sa-g" width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><circle cx="7" cy="6" r="5" fill="#1B6F80" stroke="#fff" stroke-width="1.5"/></svg>prompt mean \(\bar r(x_i)\)</li>
+              <li data-from="2"><svg class="sa-g" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 11L1 10.9L3 10.6L5 9.8L7 8.1L9 5.5L11 3.1L13 2L15 3.1L17 5.5L19 8.1L21 9.8L23 10.6L25 10.9L25 11Z" fill="#1B6F80" fill-opacity=".25"/><path d="M9 11L9 5.5L10 4.2L11 3.1L12 2.3L13 2L14 2.3L15 3.1L16 4.2L17 5.5L17 11Z" fill="#1B6F80" fill-opacity=".3"/><path d="M1 10.9L3 10.6L5 9.8L7 8.1L9 5.5L11 3.1L13 2L15 3.1L17 5.5L19 8.1L21 9.8L23 10.6L25 10.9" fill="none" stroke="#1B6F80" stroke-opacity=".85" stroke-linejoin="round"/></svg><span>spread of \(\bar r(x_i)\), core \(\pm\hat\sigma_i\)</span></li>
+              <li data-from="2"><svg class="sa-g" width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M7 2l5 8H2z" fill="#1D2B53"/></svg>baseline</li>
+              <li data-from="3"><svg class="sa-g" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M4 0v12" stroke="#4A4A4A" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M15 2l5 8H10z" fill="#767676"/></svg>batch mean</li>
+              <li data-from="3"><svg class="sa-g" width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M7 2l5 8H2z" fill="#fff" stroke="#4A4A4A" stroke-width="1.5"/></svg>JSPO-style shrink (illustrative)</li>
+              <li data-from="4"><svg class="sa-g" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="1" y="1" width="24" height="10" fill="#9EE6F2" fill-opacity=".4"/></svg>group spread \(\pm\hat S_c\)</li>
+              <li data-from="4"><svg class="sa-g" width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M7 0v12" stroke="#1B6F80" stroke-width="2"/><path d="M7 2l4 4-4 4-4-4z" fill="#1B6F80"/></svg>group target \(\mu_c\)</li>
+            </ul>
+          </div>
+
+          <div class="sa-math sa-stack">
+            <div class="sa-f is-current" data-step="1">
+              <ul class="sa-pool" aria-label="Skill groups in the pool"></ul>
+              <p class="sa-note">Each step samples a few skill groups (struck: not sampled this step), then \(P\) prompts per group.</p>
+              \[ \class{sa-t-B}{B} = \class{sa-t-G}{G} \cdot \class{sa-t-P}{P} \]
+              <p class="sa-num">Toy: \(B\) = <span data-v="G" data-k="G"></span> × <span data-v="P" data-k="P"></span> = <span data-v="B" data-k="B"></span> prompts, × <span data-v="M"></span> rollouts = <span data-v="nm"></span> rewards. Paper: \(G=16\), \(P=8\), \(M=8\), \(B=128\).</p>
+            </div>
+            <div class="sa-f" data-step="2">
+              \[ \class{sa-t-r}{\bar r(x_i)}=\frac{1}{M}\sum_{j=1}^{M}\class{sa-t-j}{r_i^j} \]
+              \[ \class{sa-t-s}{\hat\sigma_i^2}=\frac{1}{M(M-1)}\sum_{j=1}^{M}\bigl(r_i^j-\bar r(x_i)\bigr)^2 \]
+              <p class="sa-note">Shaded curve (illustrative): a normal approximation centred on \(\bar r(x_i)\) with sd \(\hat\sigma_i\), drawn at one height and cut at 0 and 1; its darker core spans \(\pm\hat\sigma_i\). At 8/8, <span class="sa-nw">\(\hat\sigma_i=0\): no curve.</span> \(\hat\sigma_i^2=\sigma_i^2/M\) estimates the sampling variance of \(\bar r(x_i)\) from this batch alone; \(\sigma_i\) is the sample sd (divisor \(M-1\)) of its \(M\) rewards. GRPO also divides each advantage by \(\sigma_i\); SCPO omits that division.</p>
+              <p class="sa-num"><span class="sa-swatch" aria-hidden="true"></span><b data-v="flabel"></b>: \(\bar r(x_i)\) = <span data-v="fk"></span>/<span data-v="M"></span> = <span data-v="frbar" data-k="r"></span>, \(\hat\sigma_i\) = <span data-v="fsig" data-k="s"></span>.</p>
+            </div>
+            <div class="sa-f" data-step="3">
+              \[ \class{sa-t-mb}{\mu_{\mathrm{batch}}} = \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m}r_i^{j} \]
+              \[ \class{sa-t-bj}{b_i^{\mathrm{JS}}} = \class{sa-t-lj}{(1-\lambda)}\,\class{sa-t-mi}{\hat\mu_i} + \class{sa-t-lj}{\lambda}\,\class{sa-t-mg}{\hat{\bar\mu}} \]
+              <p class="sa-note">Here \(n\) prompts have \(m=M\) rollouts each, \(\hat\mu_i=\bar r(x_i)\) and \(\hat{\bar\mu}=\mu_{\mathrm{batch}}\). The △ positions are illustrative: SCPO's plug-in weight with the whole batch as one group, not JSPO's exact leave-one-out weight and means.</p>
+              <p class="sa-num">Batch mean = <span data-v="bk"></span>/<span data-v="nm"></span> = <span data-v="mub" data-k="mb"></span>. <span class="sa-swatch" aria-hidden="true"></span><b data-v="flabel"></b>: △ at <span data-v="fbglob" data-k="bj"></span> (weight <span data-v="flamg" data-k="lj"></span>).</p>
+            </div>
+            <div class="sa-f" data-step="4">
+              \[ \class{sa-t-l}{\hat\lambda_i^c}=\frac{\class{sa-t-s}{\hat\sigma_i^2}}{\class{sa-t-s}{\hat\sigma_i^2}+\class{sa-t-sc}{\hat S_c^2}} \]
+              \[ \class{sa-t-sc}{\hat S_c^2}=\frac{1}{P-1}\sum_{x\in\mathcal B_c}\bigl(\bar r(x)-\bar r_c^{\mathrm{cur}}\bigr)^2 \]
+              <p class="sa-note">Band: \(\bar r_c^{\mathrm{cur}}\pm\hat S_c\). For now \(\class{sa-t-m}{\mu_c=\hat R_{c,t}}\), this batch's group mean; step 6 adds history. Circle area and a:b=3:5 have the same curve, but Area's narrower band gives the larger \(\hat\lambda_i^c\). A core wider than the band means \(\hat\lambda_i^c>\tfrac12\). At 8/8, \(\hat\sigma_i^2=0\) (no curve), so \(\hat\lambda_i^c=0\).</p>
+              <p class="sa-num"><span class="sa-swatch" aria-hidden="true"></span><b data-v="flabel"></b>: \(\hat\sigma_i\) = <span data-v="fsig3" data-k="s"></span>, \(\hat S_c\) = <span data-v="fS" data-k="sc"></span>; <span class="sa-nw">\(\hat\lambda_i^c\) = <span data-v="fsig2" data-k="s"></span> / (<span data-v="fsig2" data-k="s"></span> + <span data-v="fS2" data-k="sc"></span>) = <span data-v="flam" data-k="l"></span></span>.</p>
+            </div>
+            <div class="sa-f" data-step="5">
+              \[ \class{sa-t-b}{b_i^{\mathrm{SCPO}}} = \class{sa-t-l}{(1-\hat\lambda_i^c)}\,\class{sa-t-r}{\bar r(x_i)} + \class{sa-t-l}{\hat\lambda_i^c}\,\class{sa-t-m}{\mu_c} \]
+              <p class="sa-num"><span class="sa-swatch" aria-hidden="true"></span><b data-v="flabel"></b>: \(b_i^{\mathrm{SCPO}}\) = (1 − <span data-v="flam" data-k="l"></span>) × <span data-v="frbar" data-k="r"></span> + <span data-v="flam" data-k="l"></span> × <span data-v="fmucur" data-k="m"></span> = <span data-v="fbcur" data-k="b"></span>, with this batch's \(\mu_c\).</p>
+            </div>
+            <div class="sa-f" data-step="6">
+              \[ \class{sa-t-mt}{\mu_c(t)} = \frac{\sum_{t' \in \class{sa-t-w}{\mathcal{W}(t)}} \class{sa-t-rh}{n_{c,t'}\,\hat R_{c,t'}}}{\sum_{t' \in \class{sa-t-w}{\mathcal{W}(t)}} \class{sa-t-rh}{n_{c,t'}}} \]
+              \[ \class{sa-t-w}{\mathcal{W}(t)} := \{t-W_t+1,\ldots,t\} \]
+              <p class="sa-note">\(\hat R_{c,t'}\): the group's mean reward at step \(t'\), over its \(n_{c,t'}\) rollouts.</p>
+              <div class="sa-win"></div>
+              <p class="sa-num"><span data-v="fgroup"></span>: \(\mu_c(t)\) = (<span data-v="sumK" data-k="rh"></span>) / (<span data-v="sumN" data-k="rh"></span>) = <span data-v="fmuwin" data-k="mt"></span>, from <span data-v="nwin"></span> rollouts instead of <span data-v="nnow"></span>. <span class="sa-swatch" aria-hidden="true"></span><b data-v="flabel"></b>: \(b_i^{\mathrm{SCPO}}\) = <span data-v="fbwin" data-k="b"></span>.</p>
+            </div>
+            <div class="sa-f" data-step="7">
+              \[ \class{sa-t-a}{A_{i,j}}=\class{sa-t-j}{r_i^j}-\class{sa-t-b}{b_{i,j}^{\mathrm{SCPO}}} \]
+              <p class="sa-note">Shown with full prompt means, \(b_{i,j}^{\mathrm{SCPO}}=b_i^{\mathrm{SCPO}}\). The table lists \(r-b\) for each baseline; GRPO and REINFORCE++ then also divide by a reward std, SCPO does not. The tracker carries over to step \(t+1\).</p>
+              <table class="sa-table">
+                <thead><tr><th scope="col"><span class="sa-swatch" aria-hidden="true"></span><span data-v="flabel"></span></th><th scope="col">\(b\)</th><th scope="col">\(r-b\), ✓</th><th scope="col">\(r-b\), ✗</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Own mean (GRPO)</th><td data-v="t-b-0"></td><td class="sa-plus" data-v="t-a1-0"></td><td class="sa-minus" data-v="t-a0-0"></td></tr>
+                  <tr><th scope="row">Batch mean (REINFORCE++)</th><td data-v="t-b-1"></td><td class="sa-plus" data-v="t-a1-1"></td><td class="sa-minus" data-v="t-a0-1"></td></tr>
+                  <tr><th scope="row">JSPO-style (illustrative)</th><td data-v="t-b-2"></td><td class="sa-plus" data-v="t-a1-2"></td><td class="sa-minus" data-v="t-a0-2"></td></tr>
+                  <tr class="is-scpo"><th scope="row">Skill group (SCPO)</th><td data-v="t-b-3" data-k="b"></td><td class="sa-plus" data-v="t-a1-3" data-k="a"></td><td class="sa-minus" data-v="t-a0-3" data-k="a"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sa-ctrl">
+            <div class="sa-buttons">
+              <button type="button" class="button sa-btn" id="sa-back" aria-label="Previous step"><span class="icon"><i class="fas fa-step-backward" aria-hidden="true"></i></span><span class="sa-btn-text">Back</span></button>
+              <button type="button" class="button sa-btn" id="sa-play" aria-label="Play animation"><span class="icon sa-ico-play"><i class="fas fa-play" aria-hidden="true"></i></span><span class="icon sa-ico-pause"><i class="fas fa-pause" aria-hidden="true"></i></span><span class="sa-btn-text sa-txt-play">Play</span><span class="sa-btn-text sa-txt-pause">Pause</span></button>
+              <button type="button" class="button sa-btn" id="sa-next" aria-label="Next step"><span class="sa-btn-text">Next</span><span class="icon"><i class="fas fa-step-forward" aria-hidden="true"></i></span></button>
+              <button type="button" class="button sa-btn" id="sa-replay" aria-label="Replay from the start"><span class="icon"><i class="fas fa-redo" aria-hidden="true"></i></span><span class="sa-btn-text">Replay</span></button>
+              <span class="sa-status" id="sa-status">Paused</span>
+            </div>
+            <ol class="sa-chips" aria-label="Steps">
+              <li><button type="button" class="sa-chip" data-step="1" aria-label="Step 1: Batch"><span class="sa-chip-n">1</span><span class="sa-chip-t">Batch</span></button></li>
+              <li><button type="button" class="sa-chip" data-step="2" aria-label="Step 2: Own mean"><span class="sa-chip-n">2</span><span class="sa-chip-t">Own mean</span></button></li>
+              <li><button type="button" class="sa-chip" data-step="3" aria-label="Step 3: Batch mean"><span class="sa-chip-n">3</span><span class="sa-chip-t">Batch mean</span></button></li>
+              <li><button type="button" class="sa-chip is-scpo" data-step="4" aria-label="Step 4: Skill groups (SCPO)"><span class="sa-chip-n">4</span><span class="sa-chip-t">Skill groups</span></button></li>
+              <li><button type="button" class="sa-chip is-scpo" data-step="5" aria-label="Step 5: Shrink (SCPO)"><span class="sa-chip-n">5</span><span class="sa-chip-t">Shrink</span></button></li>
+              <li><button type="button" class="sa-chip is-scpo" data-step="6" aria-label="Step 6: History (SCPO)"><span class="sa-chip-n">6</span><span class="sa-chip-t">History</span></button></li>
+              <li><button type="button" class="sa-chip" data-step="7" aria-label="Step 7: Advantage"><span class="sa-chip-n">7</span><span class="sa-chip-t">Advantage</span></button></li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="sa-foot"><strong>Illustrative example.</strong> Toy batch: <span data-v="G"></span> skill groups × <span data-v="P"></span> prompts × <span data-v="M"></span> rollouts and a window of <span data-v="Wtoy"></span> steps; real runs use \(G=16\), \(P=8\), \(M=8\), \(B=128\), \(W=75\). Eight of the nine prompts are from Figure 1 (“Two dice: expected max” is added); rollouts, shaded curves and past-step values are illustrative. Each toy prompt is counted in one group only; in the paper a prompt can belong to several groups. Baselines use full prompt means; the paper's leave-one-out form is \(b_{i,j}^{\mathrm{SCPO}}=(1-\hat\lambda_i^c)\,\bar r^{-j}(x_i)+\hat\lambda_i^c\,\mu_{c,-i}\). Exact definitions: <a href="#method">Method</a>.</p>
+        <div class="sa-sr" id="sa-live" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- scpo-anim:end -->
 
 <!-- Abstract -->
 <section class="section" id="abstract">
