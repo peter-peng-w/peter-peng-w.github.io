@@ -13,9 +13,11 @@ I am a fifth-year Ph.D. student in the Department of Computer Science at the Uni
 
 ## Research Interests
 
-My research interests span various topics in machine learning, including information retrieval, reinforcement learning, and trustworthy AI. Recently, I have been particularly interested in exploring **Reinforcement Post-training** techniques to improve models’ reasoning abilities by designing variants of GRPO and building skill-targeted agentic pipelines.
+I study how large language models (LLMs) and LLM agents can keep improving after pretraining, and how to tell whether the gains are real.
 
-Additionally, I am interested in the **trustworthiness** of LLMs, including their robustness against malicious attacks during instruction tuning and fairness issues in both training-free evaluation (e.g., through in-context learning) and alignment tuning.
+Most of my recent work is on **reinforcement post-training** for reasoning and agentic tasks, where rewards are sparse. Compute also allows only a few rollouts per prompt and small batches, so the learning signal is noisy. To improve the model faster and further on that budget, I group prompts or tasks that need the same skill. Such prompts tend to succeed at similar rates, so each prompt's baseline can borrow strength from its group. My work on **RLHF and personalization** follows a similar idea: each user gives only a few preferences, so the users' reward models share a low-rank structure while each still adapts to its own user.
+
+I am also interested in **LLM agents** that use tools and plan over many steps, in how they improve at test time by learning from rewards in context or deciding what to remember, and in measuring whether they do. On the trustworthiness side, I work on **fairness** in LLMs, building benchmarks and studying how context affects different groups in social and medical decisions.
 
 <!-- - Efficient Reasoning: Designing framework for efficient reasoning to compress the wordy reasoning chain in o1-like models.
 - LLM Alignment:  -->
