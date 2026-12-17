@@ -13,10 +13,10 @@ page_class: primary-page
 {% include base_path %}
 
 ## Conference Papers
+- **[ICLR'27]** Is One Score Enough? Rethinking the Evaluation of Sequentially Evolving LLM Memory [[arXiv]](https://arxiv.org/abs/2605.15384)  
+  <span class="page-detail" markdown="span">Songwei Dong\*, Zihan Chen\*, Chengshuai Shi, **Peng Wang**, Jundong Li, Cong Shen</span>
 - **[NeurIPS'26]** Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation [[Paper]](/scpo/static/pdfs/scpo_neurips2026.pdf) [[Project Page]](/scpo/)  
   <span class="page-detail" markdown="span">**Peng Wang**, Zhendong Chu, Chengshuai Shi, Matthias Poloczek, Cong Shen, Jing Yang</span>
-- **[NeurIPS'26 Workshop: Towards Test-Time Continual Learning Agents]** Is One Score Enough? Rethinking the Evaluation of Sequentially Evolving LLM Memory [[arXiv]](https://arxiv.org/abs/2605.15384)  
-  <span class="page-detail" markdown="span">Songwei Dong\*, Zihan Chen\*, Chengshuai Shi, **Peng Wang**, Jundong Li, Cong Shen</span>
 - **[EMNLP'26 Main]** The Past Is Prologue: A Plug-in Controller for Selective Updates in Sequentially Evolving LLM Memory [[Paper]](https://aclanthology.org/2026.emnlp-main.677/)  
   <span class="page-detail" markdown="span">Zihan Chen, Songwei Dong, Chengshuai Shi, **Peng Wang**, Song Wang, Cong Shen, Jundong Li</span>
 - **[ICLR'26]** Reward Is Enough: LLMs Are In-Context Reinforcement Learners [[Paper]](https://proceedings.iclr.cc/paper_files/paper/2026/hash/b7511dfe2e7a1fa45e093cc75389abc2-Abstract-Conference.html)  

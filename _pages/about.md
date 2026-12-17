@@ -63,6 +63,7 @@ I am also interested in **LLM agents** that use tools and plan over many steps, 
 </style>
 <div class="news" id="news" role="region" aria-label="What's New, newest first" tabindex="0">
 <ul role="list">
+<li><span class="news__date">2026.12</span> <span class="news__text">Our paper <strong>Is One Score Enough? Rethinking the Evaluation of Sequentially Evolving LLM Memory</strong> got accepted at ICLR 2027!</span></li>
 <li><span class="news__date">2026.09</span> <span class="news__text">My first-author paper <strong>Skill-Coupled Policy Optimization with Calibrated Group-Wise Advantage Estimation (SCPO)</strong>, which improves LLM reasoning through skill-aware advantage estimation, was accepted at <strong>NeurIPS 2026</strong>!</span></li>
 <li><span class="news__date">2026.05</span> <span class="news__text">Moved to the Bay Area and started my internship with Adobe’s Photoshop team, working on post-training the Photoshop agent!</span></li>
 <li><span class="news__date">2026.01</span> <span class="news__text">Our paper <strong>Reward Is Enough: LLMs Are In-Context Reinforcement Learners</strong> got accepted at ICLR 2026!</span></li>
